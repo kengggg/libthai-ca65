@@ -1,0 +1,20 @@
+# transient build outputs
+bld/
+build/
+out/
+dist/
+*.o
+*.lst
+*.map
+*.lbl
+__pycache__/
+*.pyc
+
+# generated artifacts (rebuild with `make`; curated screenshots live in docs/screenshots/)
+artifacts/*.sfc
+artifacts/*.lib
+artifacts/*.png
+
+# editor / OS noise
+*~
+.DS_Store

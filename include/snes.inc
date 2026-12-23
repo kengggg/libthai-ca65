@@ -1,0 +1,74 @@
+; include/snes.inc - Standard SNES PPU, DMA, and Joypad register definitions
+.ifndef _SNES_INC_
+_SNES_INC_ = 1
+
+INIDISP   = $2100
+OBSEL     = $2101
+OAMADDL   = $2102
+OAMADDH   = $2103
+OAMDATA   = $2104
+BGMODE    = $2105
+MOSAIC    = $2106
+BG1SC     = $2107
+BG2SC     = $2108
+BG3SC     = $2109
+BG4SC     = $210A
+BG12NBA   = $210B
+BG34NBA   = $210C
+BG1HOFS   = $210D
+BG1VOFS   = $210E
+BG2HOFS   = $210F
+BG2VOFS   = $2110
+BG3HOFS   = $2111
+BG3VOFS   = $2112
+VMAIN     = $2115
+VMADDL    = $2116
+VMADDH    = $2117
+VMDATAL   = $2118
+VMDATAH   = $2119
+CGADD     = $2121
+CGDATA    = $2122
+TM        = $212C
+TS        = $212D
+CGWSEL    = $2130
+CGADSUB   = $2131
+COLDATA   = $2132
+SETINI    = $2133
+
+NMITIMEN  = $4200
+WRIO      = $4201
+WRMPYA    = $4202
+WRMPYB    = $4203
+MDMAEN    = $420B
+HDMAEN    = $420C
+MEMSEL    = $420D
+RDNMI     = $4210
+HVBJOY    = $4212
+RDMPYL    = $4216
+RDMPYH    = $4217
+JOY1L     = $4218
+JOY1H     = $4219
+
+DMAP0     = $4300
+BBAD0     = $4301
+A1T0L     = $4302
+A1T0H     = $4303
+A1B0      = $4304
+DAS0L     = $4305
+DAS0H     = $4306
+
+; Joypad 16-bit masks
+JOY_R      = $0010
+JOY_L      = $0020
+JOY_X      = $0040
+JOY_A      = $0080
+JOY_RIGHT  = $0100
+JOY_LEFT   = $0200
+JOY_DOWN   = $0400
+JOY_UP     = $0800
+JOY_START  = $1000
+JOY_SELECT = $2000
+JOY_Y      = $4000
+JOY_B      = $8000
+
+.endif
