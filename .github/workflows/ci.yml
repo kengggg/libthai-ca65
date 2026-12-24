@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install cc65, Pillow and bsnes-mercury-accuracy
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cc65 python3-pil libretro-bsnes-mercury-accuracy
+          ca65 --version
+          test -f /usr/lib/x86_64-linux-gnu/libretro/bsnes_mercury_accuracy_libretro.so
+          python3 -c "import PIL; print('Pillow', PIL.__version__)"
+
+      - name: Build and verify
+        run: make clean && make && make verify
+
+      - name: Upload screenshots on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-screenshots
+          path: artifacts/*.png
+          if-no-files-found: warn
