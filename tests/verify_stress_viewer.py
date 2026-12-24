@@ -90,23 +90,22 @@ def check_corpus_verbatim():
 
 
 # STR-0: marks whose anchor puts them left of pen_x=0 at the start of a line must
-# still be drawn (left-edge partial clip), not dropped. (page index, text row, label)
-LEFT_EDGE_MARKS = [
-    (2, 1, "s2 ปั่น"), (2, 3, "s2 ฝั่น"), (2, 4, "s2 ฟั่น"),
-    (3, 1, "s3 กั่"), (3, 5, "s3 line 6 ก๊อก"),
-    (4, 5, "s4 ปิ๊งปั๊ง"), (4, 6, "s4 line 6 ป๊ำป๋ำ"),
-]
+# still be drawn (left-edge partial clip), not dropped. The check compares the
+# exact set of white foreground pixels (rgb == (255,255,255); shadow pixels and
+# the invariant base stem are not part of the mark) in the left-edge crop with a
+# TVWF reference layout, so a dropped gx < 0 mark, a 1-px shift, or a lost mark
+# pixel fails. Cases: tests/test_left_edge_marks.py LEFT_EDGE_CASES
+# (page index, text row, corpus prefix, label).
+sys.path.insert(0, str(ROOT / "tests"))
+from test_left_edge_marks import LEFT_EDGE_CASES, Font, check_left_edge_crop, reference_text  # noqa: E402
 
 
 def check_left_edge_marks(shots):
+    font = Font()
     counts = []
-    for page, row, label in LEFT_EDGE_MARKS:
-        im = shots[page].convert("RGB")
-        y0 = 8 + row * 24
-        n = sum(1 for y in range(y0, y0 + 7) for x in range(8, 14)
-                if im.getpixel((x, y)) == (255, 255, 255))
-        assert n >= 4, f"{label}: tone/upper mark missing above first consonant ({n} fg px)"
-        counts.append(n)
+    for page, row, prefix, label in LEFT_EDGE_CASES:
+        res = check_left_edge_crop(shots[page], font, row, reference_text(page, prefix), label)
+        counts.append(res["white_px"])
     return counts
 
 
@@ -180,7 +179,7 @@ def main():
     boot.save(ART / "stress_boot.png")
     shots[7].save(ART / "stress_page2.png")
     print(f"verify_stress_viewer.py: ALL PASS (LoROM 256 KiB + HiROM 256 KiB, 8/8 pages via Select, "
-          f"rows per page {EXPECT_ROWS}, left-edge marks fg px {edge_counts}, PAGE mode R/L ok, HUD diff={hud_diff:.1%}, theme diff={theme_diff:.1%}, "
+          f"rows per page {EXPECT_ROWS}, left-edge crops exact white fg px {edge_counts}, PAGE mode R/L ok, HUD diff={hud_diff:.1%}, theme diff={theme_diff:.1%}, "
           f"shadow diff={shadow_diff:.1%})")
 
 

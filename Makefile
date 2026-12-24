@@ -94,6 +94,7 @@ artifacts/test_hirom.sfc: bld/test_hirom_main.o $(LIBS) tests/test_link_hirom.cf
 verify: all
 	$(PYTHON) tests/test_wtt_core.py
 	$(PYTHON) tests/test_dawg_tools.py
+	$(PYTHON) tests/test_left_edge_marks.py
 	$(PYTHON) tests/verify_rpg_dialogue.py
 	$(PYTHON) tests/verify_stress_viewer.py
 
